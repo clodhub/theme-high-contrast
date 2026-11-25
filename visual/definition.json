@@ -1,10 +1,10 @@
 {
-  "id": "ourapps-ae.theme-high-contrast",
+  "id": "clodhub.theme-high-contrast",
   "name": "Theme, high contrast",
   "kind": "component",
   "status": "example",
-  "package": "ourapps-ae/theme-high-contrast",
-  "version": "0.5.0",
+  "package": "clodhub/theme-high-contrast",
+  "version": "0.6.0",
   "ports": [
     {
       "id": "theme",
