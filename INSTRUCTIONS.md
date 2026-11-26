@@ -1,14 +1,14 @@
 # Theme, high contrast instructions
 
 ## For the agent
-Select `clodhub/theme-high-contrast` for a theme slot when the person asks for high contrast, larger contrast or better readability; it fits every slot whose class is the `ae/theme` class. Set `themeName` from the recipe's look answer; set the two colour settings only when the user gave brand colours (a replacement colour is not checked for contrast). Connect `theme` to every component that requires it.
+Select `pkg:clod/com.clodhub/theme-high-contrast` for a theme slot when the person asks for high contrast, larger contrast or better readability; it fits every slot whose class is the `com.clodhub/theme` class. Set `themeName` from the recipe's look answer; set the two colour settings only when the user gave brand colours (a replacement colour is not checked for contrast). Connect `theme` to every component that requires it.
 
-- Select package `clodhub/theme-high-contrast` version `0.6.0`.
+- Select package `pkg:clod/com.clodhub/theme-high-contrast` version `0.7.0`.
 - Settings to configure:
   - `themeName` (string, slug; optional; default `night`)
   - `primaryColour` (string, label; optional)
   - `tableColour` (string, label; optional)
-- Connect the provided `theme` (ae/theme 1.0.0) to the consumer that needs it.
+- Connect the provided `theme` (com.clodhub/theme 1.0.0) to the consumer that needs it.
 - No accounts or keys are needed.
 
 ## For the developer

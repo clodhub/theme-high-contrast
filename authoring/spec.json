@@ -1,8 +1,9 @@
 {
   "name": "theme-high-contrast",
-  "version": "0.6.0",
+  "version": "0.7.0",
+  "sourceRevision": "19905b75dbea89fbfd424d67fe26c81aaed0e018",
   "title": "Theme, high contrast",
-  "description": "High-contrast design tokens: the theme interface (ae/theme) with night and lounge looks whose text, buttons and table meet WCAG AA contrast (4.5:1), rendered to CSS variables, Swift constants and Kotlin constants, plus the animated background.",
+  "description": "High-contrast design tokens: the theme interface (com.clodhub/theme) with night and lounge looks whose text, buttons and table meet WCAG AA contrast (4.5:1), rendered to CSS variables, Swift constants and Kotlin constants, plus the animated background.",
   "facilities": [
     {
       "id": "theme",
@@ -12,7 +13,7 @@
   "provides": [
     {
       "id": "theme",
-      "type": "ae/theme",
+      "type": "com.clodhub/theme",
       "version": "1.0.0",
       "path": "interfaces/theme.json"
     }
@@ -106,15 +107,15 @@
     "web"
   ],
   "text": {
-    "purpose": "`theme-high-contrast` is the theme interface (`ae/theme`) with high-contrast looks, for people who need stronger contrast or play in bright rooms. It has the same shape, functions and settings as `theme`, so a recipe can put it in any slot whose class is the theme class. Its `themes.json` holds `night` (black room, white text, yellow buttons, dark green table) and `lounge` (dark brown room, white text, light blue buttons, dark brown table); every text, button and status colour is opaque and has a contrast ratio of at least 4.5:1 (WCAG 2.1 AA for body text) against every surface it is drawn on. One `themes.json` renders to CSS variables for the web, Swift constants for Apple and Kotlin constants for Android.",
+    "purpose": "`theme-high-contrast` is the theme interface (`com.clodhub/theme`) with high-contrast looks, for people who need stronger contrast or play in bright rooms. It has the same shape, functions and settings as `theme`, so a recipe can put it in any slot whose class is the theme class. Its `themes.json` holds `night` (black room, white text, yellow buttons, dark green table) and `lounge` (dark brown room, white text, light blue buttons, dark brown table); every text, button and status colour is opaque and has a contrast ratio of at least 4.5:1 (WCAG 2.1 AA for body text) against every surface it is drawn on. One `themes.json` renders to CSS variables for the web, Swift constants for Apple and Kotlin constants for Android.",
     "userInputs": "`themeName` selects a theme from `themes.json` (`night` or `lounge`); an unknown name falls back to the default. `primaryColour` and `tableColour` are optional colours that replace the theme's primary and table colours; empty means the theme's own. A replacement colour is not checked for contrast.",
     "integration": "Web: import `resolveTheme` and `applyTheme` from the entry module `web/index.ts`, apply the result to `document.documentElement`, link `web/theme.css` for the shipped themes (`:root` is the default theme, `[data-theme=name]` the others), and construct `Background` from `web/index.ts` on a full-screen canvas with `setScene` for pictures. Apple: compile `ThemeTypes.swift`, `ThemeTokens.swift`, `BackgroundMath.swift` anywhere, and `ThemeBackgroundView.swift` in UIKit targets (iOS, tvOS, Mac Catalyst); read colours as `ThemeSet.named(name).resolved(primary:table:)` and `Color(themeColour)`. Android: add the three Kotlin files and `ThemeBackground.kt` to a Compose module; `ThemeSet.named(name).resolved(...)`. To change a look, edit `themes.json` and run `node web/build-tokens.ts themes.json --css DIR --swift DIR --kotlin DIR` to regenerate the three outputs; `tokens.schema.json` documents the shape and `validateTokens` enforces it. Other components (`controls`, `table-layout`, `card-graphics`, `chip-graphics`) read colours from these tokens.",
     "infrastructure": "None. Pure data, local rendering and on-device drawing. No accounts, network or deployment.",
     "verification": "Node tests check the token shape against the schema, that the OpenRPC interface's token schemas agree with `tokens.schema.json` and that every method it lists is an exported web function, overrides, CSS variable rendering, that the committed generated CSS, Swift and Kotlin equal what the renderers produce, the background placement maths, and that every theme meets WCAG AA contrast (4.5:1) for text, muted text, buttons and status colours on the background, surface and table. The Apple check compiles the Swift and compares colours and frames with the TypeScript fixtures; the Android check is written for kotlinc and does not run where kotlinc is missing.",
-    "scenarios": "A recipe that names the `theme` slot gets the high-contrast looks with `aepm design ... --substitute theme=clodhub/theme-high-contrast@0.6.0`; every client then draws the same high-contrast colours. A recipe's look answer keeps choosing between `night` and `lounge`.",
+    "scenarios": "A recipe that names the `theme` slot gets the high-contrast looks with `clod design ... --substitute theme=theme-high-contrast@0.7.0`; every client then draws the same high-contrast colours. A recipe's look answer keeps choosing between `night` and `lounge`.",
     "updates": "Patch updates replace files only. Regenerate the CSS, Swift and Kotlin outputs after any change to `themes.json`. The component keeps no data; removal deletes its files and the generated outputs."
   },
-  "agentInstructions": "Select `clodhub/theme-high-contrast` for a theme slot when the person asks for high contrast, larger contrast or better readability; it fits every slot whose class is the `ae/theme` class. Set `themeName` from the recipe's look answer; set the two colour settings only when the user gave brand colours (a replacement colour is not checked for contrast). Connect `theme` to every component that requires it.",
+  "agentInstructions": "Select `pkg:clod/com.clodhub/theme-high-contrast` for a theme slot when the person asks for high contrast, larger contrast or better readability; it fits every slot whose class is the `com.clodhub/theme` class. Set `themeName` from the recipe's look answer; set the two colour settings only when the user gave brand colours (a replacement colour is not checked for contrast). Connect `theme` to every component that requires it.",
   "developerInstructions": "Supply scene pictures (a backdrop and an optional foreground figure per theme) and load them in your application; pass them to `Background.setScene`, `BackgroundScene` (Swift) or `BackgroundScene` (Kotlin). Add themes in `themes.json`, then run the build script to regenerate `theme.css`, `ThemeTokens.swift` and `ThemeTokens.kt`. Do not edit generated files.",
   "suitability": {
     "format": 1,
@@ -137,13 +138,13 @@
   "classes": [
     {
       "reference": {
-        "name": "clodhub/theme-class",
+        "name": "pkg:clod/com.clodhub/theme-class",
         "version": "1.1.0",
-        "digest": "bf5af6daa7e308237b3c1d4b0cfe35959ad698188a275187cc764ce34df8cc73"
+        "digest": "7c232af36715ae9385ef88b01b7fdf9aba15e222eb6421f38b0ba34db4403745"
       },
       "descriptor": {
-        "format": 2,
-        "name": "clodhub/theme-class",
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/theme-class",
         "version": "1.1.0",
         "title": "Theme",
         "summary": "Colours, spacing, type and an animated background for every client",
@@ -151,7 +152,7 @@
         "presentation": "visual",
         "provides": [
           {
-            "type": "ae/theme",
+            "type": "com.clodhub/theme",
             "version": "1.0.0",
             "path": "classes/theme-class/theme.json",
             "modules": {
@@ -204,7 +205,7 @@
         "inventory": [
           {
             "path": "classes/theme-class/apple.mjs",
-            "digest": "a788e32728ba9abff66b7b38b0e936b975ae5efd02fcf33f839937991d8c0d82"
+            "digest": "88e7de8846c7c63b23e5fcbd94f6e11932913c46882ea32fc152ba45a4942435"
           },
           {
             "path": "classes/theme-class/check.mjs",
@@ -216,11 +217,11 @@
           },
           {
             "path": "classes/theme-class/runtime.mjs",
-            "digest": "7440f3891614c423f74668cb5a2445fea58bbfa4d7c740c8e8a855d1d9300d43"
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
           },
           {
             "path": "classes/theme-class/theme.json",
-            "digest": "5f60ffdf33c50fd1c4ba911b56fe59fbeb1ef7f9e06ed2001401d2614939c70f"
+            "digest": "1218aa890809f05d0255c7ec46c98cf2eb76599d2f091bb73eadb68886f26f47"
           }
         ],
         "verification": [
@@ -276,9 +277,9 @@
   ],
   "implements": [
     {
-      "name": "clodhub/theme-class",
+      "name": "pkg:clod/com.clodhub/theme-class",
       "version": "1.1.0",
-      "digest": "bf5af6daa7e308237b3c1d4b0cfe35959ad698188a275187cc764ce34df8cc73"
+      "digest": "7c232af36715ae9385ef88b01b7fdf9aba15e222eb6421f38b0ba34db4403745"
     }
   ],
   "upstream": [],

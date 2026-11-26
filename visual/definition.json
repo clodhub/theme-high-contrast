@@ -1,17 +1,17 @@
 {
-  "id": "clodhub.theme-high-contrast",
+  "id": "com.clodhub.theme-high-contrast",
   "name": "Theme, high contrast",
   "kind": "component",
   "status": "example",
-  "package": "clodhub/theme-high-contrast",
-  "version": "0.6.0",
+  "package": "pkg:clod/com.clodhub/theme-high-contrast",
+  "version": "0.7.0",
   "ports": [
     {
       "id": "theme",
       "name": "Theme",
       "direction": "output",
       "kind": "interface",
-      "type": "ae/theme",
+      "type": "com.clodhub/theme",
       "version": "1.0.0"
     }
   ],
