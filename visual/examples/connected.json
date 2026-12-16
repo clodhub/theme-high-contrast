@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "theme-high-contrast-connected",
+  "title": "Contrast night theme: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.theme-high-contrast",
+      "name": "Contrast night theme",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/theme-high-contrast",
+      "version": "0.9.0",
+      "ports": [
+        {
+          "id": "theme",
+          "name": "Theme",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/theme",
+          "version": "2.0.0"
+        }
+      ],
+      "settings": [
+        {
+          "id": "primaryColour",
+          "name": "Primarycolour",
+          "type": "string",
+          "required": false,
+          "secret": false,
+          "default": "none"
+        }
+      ]
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "theme",
+          "name": "Theme",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/theme",
+          "version": "2.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Contrast night theme",
+      "definition": "com.clodhub.theme-high-contrast",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "theme"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "theme"
+      }
+    }
+  ]
+}
